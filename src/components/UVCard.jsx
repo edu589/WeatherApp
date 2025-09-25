@@ -1,6 +1,9 @@
-import { Card, CardContent, Typography, LinearProgress, Box } from "@mui/material";
+import { Card, CardContent, Typography, LinearProgress, Box, Alert } from "@mui/material";
 
 function UVCard({ uvIndex, loading }) {
+
+  const hasData = uvIndex !== undefined && uvIndex !== null;
+  
   if (loading) {
     return (
       <Card sx={{ mt: 2 }}>
@@ -10,6 +13,11 @@ function UVCard({ uvIndex, loading }) {
         </CardContent>
       </Card>
     );
+  }
+
+
+  if (!hasData) {
+    return null;
   }
 
   let level = "", color = "";
